@@ -10,6 +10,9 @@ import 'moment/min/locales';
 import 'moment/locale/ar.js';
 import moment from 'moment/min/moment-with-locales';
 import { useTranslation } from 'react-i18next';
+import { useSelector, useDispatch } from 'react-redux';
+import { changeResult, fetchWeather } from './weatherAPIslice';
+import CircularProgress from '@mui/material/CircularProgress';
 
 moment.locale("ar");
 const theme = createTheme({
@@ -18,17 +21,25 @@ const theme = createTheme({
   }
 })
 
-let ca = null;
+// let ca = null;
 function App() {
+  //redux code 
+  const dispatch = useDispatch();
+
+  const isLoading = useSelector((state) => {
+    console.log("===============");
+    console.log(state);
+
+    return state.weather.isLoading;
+  });
+
+  const temp = useSelector((state) => {
+    return state.weather.weather;
+  });
+
   const { t, i18n } = useTranslation();
   const [dateAndTime, setDateAndTime] = useState('');
-  const [temp, setTemp] = useState({
-    number: null,
-    description: '',
-    min: null,
-    max: null,
-    icon: null,
-  });
+
 
   const [local, setLocal] = useState('ar');
 
@@ -50,44 +61,13 @@ function App() {
   }
 
   useEffect(() => {
+    dispatch(fetchWeather());
     i18n.changeLanguage(local);
   }, []);
 
   useEffect(() => {
     setDateAndTime(moment().format("MMM - Do - YYYY"));
-    axios
-      .get(
-        "https://api.openweathermap.org/data/2.5/weather?lat=34.72682&lon=36.72559&appid=0557d4bd108f28977016ccfe3d56412b",
-        {
-          cancelToken: new axios.CancelToken((c) => {
-            ca = c;
-          })
-        }
-      )
-      .then((response) => {
-        const responseTemp = Math.round(response.data.main.temp - 272.15);
-        const min = Math.round(response.data.main.temp_min - 272.15);
-        const max = Math.round(response.data.main.temp_max - 272.15);
-        const description = response.data.weather[0].description;
-        const responseIcon = response.data.weather[0].icon;
-        console.log(response);
-        setTemp({
-          number: responseTemp,
-          description: description,
-          min: min,
-          max: max,
-          icon: `https://openweathermap.org/payload/api/media/file/${responseIcon}.png`,
-        });
-      })
-      .catch((error) => {
-        console.error(error);
-      })
-    return () => {
-      console.log('canceling the request');
-      ca();
-    }
   }, []);
-
 
   return (
     <div className='App'>
@@ -149,6 +129,11 @@ function App() {
                       justifyContent: 'center',
                       alignItems: 'center'
                     }}>
+                      {isLoading ?
+                        (<CircularProgress
+                          style={{ color: 'white' }} />)
+                        : ('')
+                      }
                       <Typography variant="h1" sx={{
                         textAlign: 'right',
                       }}>
