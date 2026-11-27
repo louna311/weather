@@ -11,6 +11,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
+  "homepage": "https://github.com/louna311/weather.git",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -18,6 +19,7 @@
     "@mui/material": "^9.5.0",
     "@reduxjs/toolkit": "^2.15.0",
     "axios": "^1.21.0",
+    "gh-pages": "^6.3.0",
     "i18next": "^27.1.1",
     "i18next-browser-languagedetector": "^8.3.0",
     "i18next-http-backend": "^4.0.10",
