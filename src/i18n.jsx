@@ -22,6 +22,9 @@ i18n
     .init({
         fallbackLng: 'en',
         debug: true,
+        backend: {
+            loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json`,
+        },
 
         interpolation: {
             escapeValue: false, // React escapes what it renders (keep true for t() output in dangerouslySetInnerHTML)
